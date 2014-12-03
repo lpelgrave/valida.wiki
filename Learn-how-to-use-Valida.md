@@ -2,7 +2,7 @@
 
 Learn how to use the *Valida* in detail.
 
-This docs are about *v.2.0.7*.
+This docs are about *v.2.0.9*.
 
 Since your are using the *jQuery Valida*, the form you set to use it will be filled with some stuff to improve the experience of your user on your app or website.
 
@@ -407,13 +407,54 @@ For example:
   });
 ```
 
-## 6. Customizing
+## 6. Available methods
+
+Some additional methods were created to help you manage your form validations.
+
+### 6.1. Destroy
+
+It's possible to destroy any instance of Valida using this additional method. 
+
+To destroy a previous set instance, just call:
+
+```
+   $('#form-1').valida('destroy');
+```
+
+Then you can initialize a new instance of Valida with different options.
+
+### 6.2. Partial Validation
+
+Some times it's necessary to validate only a portion of your form, for example, when your form is sliced in many layers (or steps) and you should validate those fields that are visible to user before go forward to next step.
+
+To partial validate your form, use the 'partial' method. To call it use:
+
+```
+    var result = $('#form-1').valida('partial', '#field-id');
+```
+
+Result will be:
+
+ * TRUE  = Valid
+ * FALSE = With errors
+
+Further, you can pass other 2 additional parameters:
+
+```
+    var result = $('#form-1').valida('partial', '#field-id', true, true);
+```
+
+The first, instruct Valida to automaticaly show error messages, whenever it has one. By default it's set to true.
+
+The second, instructs Valida to clear previous error messages before place a new one. By default it's set to true.
+
+## 7. Customizing
 
 For sure you can customize it. 
 
 On standard mode, the messages will be displayed in English, but you can always translate it to your main language on an easy way.
 
-### 6.1. Translating Messages
+### 7.1. Translating Messages
 
 There are 2 ways to provide a translated message for *Valid* uses.
 
@@ -443,7 +484,7 @@ Or, for error and invalid messages, you can provide a different message for each
 
 *Valida* will always look for individual messages before set the default messages. So, you'll be able to provide both.
 
-### 6.2 Layout customization
+### 7.2 Layout customization
 
 To help you for layout customization, some classes are provided to be used on your CSS rules. 
 
@@ -477,7 +518,7 @@ This classes are:
   </style>
 ```
 
-## 7. Known Issues
+## 8. Known Issues
 
 This version doesn't work properly with IE less then 7. In some cases, when validating what the user type, an error is thrown by jQuery, cause it can't manage to resolve the source object!
 
