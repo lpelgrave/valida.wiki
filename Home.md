@@ -2,7 +2,7 @@
 
 Learn how to use the *Valida* in detail.
 
-This docs are about *v.2.0.9*.
+This docs are about *v.2.1.0*.
 
 Since your are using the *jQuery Valida*, the form you set to use it will be filled with some stuff to improve the experience of your user on your app or website.
 
@@ -108,65 +108,7 @@ For each form you have in your page, you can apply this code:
   $('#form-N').valida();
 ```
 
-So, now your index.html might looks like this:
-
-
-```
-
-  <!DOCTYPE html>
-
-  <html >
-    <head >
-      <title>My first page with jQuery Valida Plugin</title>
-    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
-    <script type="text/javascript" src="valida.2.0.7.min.js"></script>
-      <script type="text/javascript" >
-        jQuery(document).ready( function() {
-          $('#form-1').valida();
-        });
-      </script>
-    </head>
-    <body >
-       <p >This is my form!</p>
-       <form name="form-1" method="post" action="your-action-here" >
-         <p>
-	   Field 1: <br />
-           <input type="text" name="field-1" id="field-1" required="true" />
-         </p>
-         <p>
-           Field 2: <br />
-	   <input type="text" name="field-2" id="field-2" filter="email" />
-         </p>
-         <p>
-           Field 3: <br />
-	   <select name="field-3" id="field-3" required="required" >
-	     <option value=""></option>
-             <option value="val-1">Value 1</option>
-	     <option value="val-2">Value 2</option>
-	   </select>
-	 </p>
-	 <p>
-	   Field 4: <br />
-	   <textarea name="field-4" id="field-4" required="required" maxlength="10" ></textarea>
-	 </p>
-	 <p>
-	   <input type="submit" name="sub-1" value="Submit 1" />
-	   <input type="reset" name="res-1" value="Reset 1" />
-	   <input type="button" name="but-1" value="Button 1" /> <br />
-
-	   <button type="submit" name="sub-2">Submit 2</button>
-	   <button type="reset" name="res-2">Reset 2</button>
-	   <button type="button" name="but-2">Button 2</button>
- 	 </p>
-       </form>
-    </body>
-  </html>
-
-```
-
 Now, click on any submit button to see what happen! ;)
-
-Happy coding for you!
 
 ### 3.2. Full call
 
@@ -174,87 +116,27 @@ For each form you have in your page, you can apply this code:
 
 ```
   $('#form-1').valida({
-    noValidate : true,
-    noAutocomplete : true,
-    checkFilters : true,
-    checkMasks : true,
-    afterValidate : null,
-    beforeValidate : null,
-    errorMessage : 'This field is required!',
-    invalidMessage : 'This field is invalid!',
-    remainMessage : 'Already typed <span>{0}</span> of <span>{1}</span> chars.'
-  });
+       form_validate: 'novalidate',
+       form_autocomplete: 'off',
+       tag: 'p',
+       lost_focus: true,
+       highlight: {
+           marker: '*',
+           position: 'post'
+       },
+       messages: {
+          submit: 'Wait ...',
+	  required: 'Required field',
+	  invalid: 'Field with invalid data',
+	  textarea_help: 'Typed <span class="at-counter">{0}</span> of {1}'
+        },
+	use_filter: true,
+	before_validate: null,	// callback which runs before default validation
+	after_validate: null	// callback which runs after default validation
+		
+   });
 ```
-
-So, now your index.html might looks like this:
-
-
-```
-
-  <!DOCTYPE html>
-
-  <html >
-    <head >
-      <title>My first page with jQuery Valida Plugin</title>
-    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
-    <script type="text/javascript" src="valida.2.0.7.min.js"></script>
-      <script type="text/javascript" >
-        jQuery(document).ready( function() {
-          $('#form-1').valida({
-            noValidate : true,
-            noAutocomplete : true,
-            checkFilters : true,
-            checkMasks : true,
-            afterValidate : null,
-            beforeValidate : null,
-            errorMessage : 'This field is required!',
-            invalidMessage : 'This field is invalid!',
-            remainMessage : 'Just remain <span>{0}</span> of <span>{1}</span> chars.'
-  });
-        });
-      </script>
-    </head>
-    <body >
-       <p >This is my form!</p>
-       <form name="form-1" method="post" action="your-action-here" >
-         <p>
-	   Field 1: <br />
-           <input type="text" name="field-1" id="field-1" required="true" />
-         </p>
-         <p>
-           Field 2: <br />
-	   <input type="text" name="field-2" id="field-2" filter="email" />
-         </p>
-         <p>
-           Field 3: <br />
-	   <select name="field-3" id="field-3" required="required" >
-	     <option value=""></option>
-             <option value="val-1">Value 1</option>
-	     <option value="val-2">Value 2</option>
-	   </select>
-	 </p>
-	 <p>
-	   Field 4: <br />
-	   <textarea name="field-4" id="field-4" required="required" maxlength="10" ></textarea>
-	 </p>
-	 <p>
-	   <input type="submit" name="sub-1" value="Submit 1" />
-	   <input type="reset" name="res-1" value="Reset 1" />
-	   <input type="button" name="but-1" value="Button 1" /> <br />
-
-	   <button type="submit" name="sub-2">Submit 2</button>
-	   <button type="reset" name="res-2">Reset 2</button>
-	   <button type="button" name="but-2">Button 2</button>
- 	 </p>
-       </form>
-    </body>
-  </html>
-
-```
-
 Now, click on any submit button to see what happen! ;)
-
-Happy coding for you!
 
 ## 4. Available options
 
