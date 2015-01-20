@@ -2,7 +2,7 @@
 
 Learn how to use the *Valida* in detail.
 
-This docs are about *v.2.1.0*.
+This docs are about *v.2.1.x*.
 
 Since your are using the *jQuery Valida*, the form you set to use it will be filled with some stuff to improve the experience of your user on your app or website.
 
