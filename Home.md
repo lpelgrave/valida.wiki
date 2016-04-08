@@ -218,6 +218,14 @@ If the field is required and left blank, it will show the required warning.
 
 If the field is require and is not blank and the data is invalid, it will show the invalid warning.
 
+Example:
+
+On your javascript code:
+```
+  $('#form-1').valida({
+    blur_filter: true
+  });
+```
 
 ### 4.5. Available Filters
 
