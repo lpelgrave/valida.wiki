@@ -16,6 +16,8 @@ Since your are using the *jQuery Valida*, the form you set to use it will be fil
 
 On this doc, I'm assuming that you have a minimal knowledge about web development, so, I won't carry about details, just focusing on *Valida* features.
 
+Valida was created by Rogério Taques and I simply extended it to include the ability to only display the invalid filter message on field blur.
+
 ##1. Download the latest version of Valida & jQuery
 
 First at all you need take the last stable version of:
@@ -162,9 +164,7 @@ It's a HTML 5 feature.
 
 ### 4.3. use_filter
 
-It's a boolean value. Default TRUE.
-
-If set true, Valida will check the field filters in each submit made. 
+It's a boolean value. Default TRUE. 
 
 So, if you set a filter for your field, this options must be set to TRUE, or, just not supplied!
 
@@ -208,8 +208,18 @@ Example:
 
 **Note that we used the notation matches:*id_of_field*. The *id_of_field* is the ID of the field which the value MUST match.**
 
+### 4.4. blur_filter
 
-### 4.4. Available Filters
+It's a boolean value. Default TRUE. 
+
+This will mean that the invalid data warning will only appear on field blur.
+
+If the field is required and left blank, it will show the required warning.
+
+If the field is require and is not blank and the data is invalid, it will show the invalid warning.
+
+
+### 4.5. Available Filters
 
 Most of all filters are in regular expression validation. Since v.1.2, we've also implemented the Functional Filters. This new filters make possible smarter validations.
 
